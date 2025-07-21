@@ -10,11 +10,59 @@
 **봉사부터 입양, 기부, 보호시설 관리를 통합하여 제공하는 플랫폼**으로 <br>
 **보호시설에서는 효율적인 운영과 홍보**를 할 수 있고,<br>
 **사용자에게는 편리한 서비스 이용을 지원**하는 프로젝트를 기획하였습니다.<br>
+<br>
+
+## 주요 진행 과정
+- 공공기관 SI프로젝트에서 표준으로 채택되고 있는 **전자정부 표준 프레임워크를 고려**하여 **Spring Framework + MyBatis + MySQL 기반 기술** 시스템 구축
+- 아이템 기획안, 벤치마킹 리서치, 총 사이트맵, 용어 해설집, 유스케이스, 플로우차트 등 **사전 기획 및 문서화 작업을 체계적으로 진행**
+- 백엔드와 프론트엔드 개발을 분리한 **RESTful API 기반의 개발을 진행**했으며, **Postman을 활용해 백엔드 API 테스트 및 검증 수행**
+- **Pull Request 중심의 코드 리뷰 방식으로 Git 기반 협업** 진행
+<br>
 
 ## 세부 작업 내용 
-📆 **작업 기간** : 2025년 06월 02일 → 2025년 07월 09일
+📆 **작업 기간** 
+- 사전 기획 및 문서화 작업 구축 : 2025.06.02 - 2025.06.11
+- DB스키마 및 ERD 구조 설계 : 2025.06.14 - 2025.06.15
+- 스토리보드 작성 : 2025.06.16
+- 프로젝트 생성 및 GitHub 연동 : 2025.06.17
+- 개발 기능 구현 : 2025.06.18 - 2025.07.04 <br>
+
 🧑‍🤝‍🧑 **개발 인원** : 4명
 
 :file_folder: **폴더 및 파일 구조** <br>
 ```
+care [final-project-care dev]
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com.animal.api
+    │   │       ├── admin / animal / auth / board / ...
+    │   │       ├── support
+    │   │       │   ├── controller
+    │   │       │   ├── mapper
+    │   │       │   ├── model
+    │   │       │   └── service
+    │   │       └── volunteers
+    │   ├── resources
+    │   │   ├── sql-mapper
+    │   │   │   ├── admin / animal / auth / ...
+    │   │   ├── application.properties
+    │   │   ├── db.properties
+    │   │   └── mybatis-config.xml
+    │   └── webapp
+    │       ├── WEB-INF
+    │       │   ├── classes
+    │       │   ├── spring
+    │       │   └── views
+    │       │       ├── admin / common / management
+    │       │       └── user
+    │       │           ├── animal / auth / board / donation / ...
+    │       │           ├── support
+    │       │           │   ├── noticeContent.jsp
+    │       │           │   └── noticeList.jsp
+    │       │           └── volunteers
+    │       ├── web.xml
+    │       └── index.jsp
+    └── pom.xml
+
 ```

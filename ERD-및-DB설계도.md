@@ -8,7 +8,7 @@
 ---
 
 ### 2️⃣ DB설계도
-<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/055e7cac-f115-429f-b5f0-7ae031d1b30a" />
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/055e7cac-f115-429f-b5f0-7ae031d1b30a" /> <br>
 
 - 개념적 ERD에서 도출한 엔티티 관계들을 토대로 테이블 설계를 진행하였습니다. 
 - 각 테이블의 컬럼명, 데이터 타입 제약조건 등을 구체화 하는 작업을 진행하며 정규화 작업을 통해 중복 데이터를 최소화 할 수 있도록 하였습니다.

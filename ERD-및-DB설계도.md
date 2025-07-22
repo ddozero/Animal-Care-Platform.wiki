@@ -5,6 +5,8 @@
 - 이를 바탕으로 개념적 ERD를 작성하고 데이터들 간의 관계를 시각적으로 구조화 하는 작업을 진행하였습니다.
 - 개념적 ERD를 설계하며 중복 데이터들과 관계에서 더 명확히 확인 할 수 있었고, 실제 DB설계 작업 진행 시 정규화 작업에서도 많은 도움이 되었습니다.
 
+---
+
 ### 2️⃣ DB설계도
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/055e7cac-f115-429f-b5f0-7ae031d1b30a" />
 

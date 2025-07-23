@@ -1223,3 +1223,18 @@ idx | int | ✅ | 삭제할 리뷰 답글 번호
 400 | 기타 오류 발생
 
 </details>
+
+<br>
+
+## 3️⃣ 지원사업 기능
+
+Name | Method | End Point
+-- | -- | --
+지원사업 리스트 조회 | GET | /api/admin/donations
+지원사업 키워드 검색 | GET | /api/admin/donations?keyword={keyword} 
+후원자 리스트 조회 | GET | /api/admin/donations/{idx}/user
+지원사업 상세정보 조회 | GET | /api/admin/donations/{idx}
+지원사업 등록 | POST | /api/admin/donations
+지원사업 수정 | PUT | /api/admin/donations/{idx}
+지원사업 삭제 | DELETE | /api/admin/donations/{idx}
+

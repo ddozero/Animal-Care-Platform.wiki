@@ -365,20 +365,20 @@ Name | Method | End Point
 보호소 게시글 목록 조회 | GET | /api/management/shelter/boards
 보호소 게시글 상세 조회 | GET | /api/management/shelter/boards/{idx}
 보호소 기본 정보 조회 | GET | /api/management/shelter
-보호소 봉사 리뷰 목록 조회 | GET | /api/management/shelter/reviews/volunteer
+보호소 봉사 후기 목록 조회 | GET | /api/management/shelter/reviews/volunteer
 보호소 입양 후기 목록 조회 | GET | /api/management/shelter/reviews/adoption
 보호소 게시글 등록 | POST | /api/management/shelter/boards
 보호소 게시글 파일 업로드 | POST | /api/management/shelter/boards/upload/{idx}
 보호소 정보 파일 업로드 | POST | /api/management/shelter/upload/{idx}
-봉사 리뷰 답글 등록 | POST | /api/management/shelter/volunteerReviews/reply
+봉사 후기 답글 등록 | POST | /api/management/shelter/volunteerReviews/reply
 입양 후기 답글 등록 | POST | /api/management/shelter/adoptionReviews/reply
 보호소 게시글 수정 | PUT | /api/management/shelter/boards/{idx}
 보호소 기본 정보 수정 | PUT | /api/management/shelter
-봉사 리뷰 답글 수정 | PUT | /api/management/shelter/volunteerReviews/reply/update/{idx}
-입양 리뷰 답글 수정 | PUT | /api/management/shelter/adoptionReviews/reply/update/{idx}
+봉사 후기 답글 수정 | PUT | /api/management/shelter/volunteerReviews/reply/update/{idx}
+입양 후기 답글 수정 | PUT | /api/management/shelter/adoptionReviews/reply/update/{idx}
 보호소 게시글 삭제 | DELETE | /api/management/shelter/boards/{idx}
-봉사 리뷰 답글 삭제 | DELETE | /api/management/shelter/volunteerReviews/reply/{idx}
-입양 리뷰 답글 삭제 | DELETE | /api/management/shelter/adoptionReviews/reply/{idx}
+봉사 후기 답글 삭제 | DELETE | /api/management/shelter/volunteerReviews/reply/{idx}
+입양 후기 답글 삭제 | DELETE | /api/management/shelter/adoptionReviews/reply/{idx}
 
 
 <details>
@@ -781,7 +781,7 @@ idx | int | ✅ | 보호소 고유번호
 </details>
 
 <details>
- <summary> 봉사 리뷰 답글 등록 </summary>
+ <summary> 봉사 후기 답글 등록 </summary>
 
 <br>
 
@@ -829,3 +829,125 @@ turn | int | ❌ | 정렬 순서
 400 | 등록 실패 또는 잘못된 요청
 
 </details>
+
+<details>
+ <summary> 입양 후기 답글 등록 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/adoptionReviews/reply`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Body: ManageAdoptionReplyRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+reviewIdx | Integer | ✅ | 원본 리뷰 고유 번호
+animalIdx | Integer | ✅ | 관련 유기동물 고유 번호
+content | String | ✅ | 답글 내용
+ref | int | ❌ | 글 그룹 번호
+lev | int | ❌ | 계층 (댓글 = 1)
+turn | int | ❌ | 정렬 순서
+
+```
+{
+  "reviewIdx": 33,
+  "animalIdx": 90,
+  "content": "입양 감사합니다. 저희도 기쁩니다!",
+  "ref": 33,
+  "lev": 1,
+  "turn": 1
+}
+```
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰에 답글이 작성되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 답글 등록 성공
+400 | 등록 실패 또는 잘못된 요청
+
+</details>
+
+
+<details>
+ <summary> 보호소 게시글 수정 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/boards/{idx}`
+- **Method**: `PUT`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 수정할 게시글 번호
+
+**Request Body: ShelterBoardRequestDTO**
+
+```
+{
+  "boardTypeIdx": 2,
+  "title": "게시글 제목 수정",
+  "content": "수정된 게시글 내용입니다."
+}
+```
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "게시글 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 게시글 수정 성공
+404 | 게시글이 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>
+
+
+<details>
+ <summary> 보호소 기본정보 수정 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter`
+- **Method**: `PUT`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Body: ShelterInfoUpdateRequestDTO**
+
+
+
+<details>
+ <summary> 보호소 기본정보 수정 </summary>
+
+<br>
+
+
+<details>
+ <summary> 보호소 기본정보 수정 </summary>
+
+<br>

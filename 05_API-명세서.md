@@ -4,8 +4,6 @@
 - 진행 상황과 이슈 및 해결 과정들을 실시간으로 공유하여 **팀원들과 프로젝트 진행 상황을 파악**할 수 있도록 하여 **협업 효율을 높였습니다**.
 
 
-
-
 ### 1️⃣ [사용자] 봉사 기능
 
 Name | Method | End Point
@@ -27,7 +25,7 @@ Name | Method | End Point
 - **RequestBody**: `VolunteersSubmitRequestDTO`
 - **요청 조건**: 로그인 필요 (세션 기반)
 
-**<RequestBody: VolunteersSubmitRequestDTO>**
+**RequestBody: VolunteersSubmitRequestDTO**
 
 
 필드명 | 타입 | 필수 | 설명
@@ -47,6 +45,7 @@ description | String | ✅ | 신청 설명
 
 
 **Response**
+
 
 ```
 {
@@ -68,5 +67,183 @@ description | String | ✅ | 신청 설명
 
 
 </details>
+
+<details>
+ <summary> 봉사 상세 조회 </summary>
+
+<br>
+
+- **URL**: `/api/volunteers/{idx}`
+- **Method**: `GET`
+
+**Path Variable**
+
+필드명 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 봉사 식별자
+
+**Response**
+
+```
+{
+  "status": 200,
+  "message": "조회 성공",
+  "data": {
+    "idx": 15,
+    "title": "강아지 산책 자원봉사",
+    "volunteerDate": "2025-07-15",
+    "time": 2,
+    "location": "서울 강남구",
+    "capacity": 10,
+    "applicants": 4,
+    "content": "보호소 강아지들과 함께 산책하는 봉사입니다.",
+    "ageTarget": "성인",
+    "createdAt": "2025-06-01",
+    "type": "정기",
+    "status": "모집중",
+    "userIdx": 2,
+    "shelter": "서울해바라기보호소",
+    "shelterType": "지자체",
+    "imagePath": "/volunteer/image/15.jpg",
+    "filePaths": [
+      "/volunteer/file/1.jpg",
+      "/volunteer/file/2.jpg"
+    ]
+  }
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+404 | 해당 봉사 없음
+500 | 서버 오류
+
+<br>
+
+</details>
+
+<details>
+ <summary> 봉사 캘린더 조회 </summary>
+
+<br>
+
+- **URL**: `/api/volunteers/calendar`
+- **Method**: `GET`
+
+**Response**
+
+```
+{
+  "status": 200,
+  "message": "조회 성공",
+  "data": [
+    {
+      "idx": 15,
+      "title": "강아지 산책 자원봉사",
+      "volunteerDate": "2025-07-15",
+      "time": 2,
+      "location": "서울 강남구",
+      "capacity": 10,
+      "applicants": 4,
+      "content": "보호소 강아지들과 함께 산책하는 봉사입니다.",
+      "ageTarget": "성인",
+      "createdAt": "2025-06-01",
+      "type": "정기",
+      "status": "모집중",
+      "userIdx": 2,
+      "shelter": "서울해바라기보호소",
+      "shelterType": "지자체",
+      "imagePath": "/volunteer/image/15.jpg",
+      "filePaths": [
+        "/volunteer/file/1.jpg",
+        "/volunteer/file/2.jpg"
+      ]
+    }
+  ]
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+400 | 잘못된 요청
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 봉사 목록 조회 </summary>
+
+<br>
+
+- **URL**: `/api/volunteers`
+- **Method**: `GET`
+
+**Query Parameters**
+
+<html>
+
+필드명 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 페이지 번호 (기본값: 0)
+title | String | ❌ | 제목 검색어
+content | String | ❌ | 내용 검색어
+location | String | ❌ | 지역 필터
+status | String | ❌ | 모집 상태 (ex: 모집중, 마감)
+shelter | String | ❌ | 보호소 이름 필터
+shelterType | String | ❌ | 보호소 유형
+volunteerDate | String (yyyy-MM-dd) | ❌ | 봉사일자
+type | String | ❌ | 봉사 유형 (ex: 정기, 특별)
+time | int | ❌ | 봉사 시간 필터 (분 단위 또는 정수 시간 단위)
+
+**응답 구조: OkPageResponseDTO<List<AllVolunteersResponseDTO>>**
+
+```
+{
+  "status": 200,
+  "message": "조회 성공",
+  "data": [
+    {
+      "idx": 15,
+      "title": "강아지 산책 자원봉사",
+      "volunteerDate": "2025-07-15",
+      "time": 2,
+      "location": "서울 강남구",
+      "capacity": 10,
+      "applicants": 4,
+      "content": "보호소 강아지들과 함께 산책하는 봉사입니다.",
+      "ageTarget": "성인",
+      "createdAt": "2025-06-01",
+      "type": "정기",
+      "status": "모집중",
+      "userIdx": 2,
+      "shelter": "서울해바라기보호소",
+      "shelterType": "지자체",
+      "imagePath": "/volunteer/image/15.jpg",
+      "filePaths": ["/volunteer/file/1.jpg", "/volunteer/file/2.jpg"]
+    }
+  ],
+ "pageInfo": {
+        "totalCnt": 2000,
+        "listSize": 15,
+        "pageSize": 5,
+        "cp": 1
+  }
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+400 | 잘못된 요청
+500 | 서버 오류
+
 
 

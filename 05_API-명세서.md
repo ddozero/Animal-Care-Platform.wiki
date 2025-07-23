@@ -384,6 +384,8 @@ Name | Method | End Point
 <details>
  <summary> 보호소 게시글 목록 조회 </summary>
 
+<br>
+
 - **URL**: `/api/management/shelter/boards`
 - **Method**: `GET`
 - **인증 필요**: ✅ 로그인 필요 (세션 기반)
@@ -1108,6 +1110,114 @@ userIdx | int | ❌ | 서버에서 세션 기준 설정됨
 코드 | 의미
 -- | --
 200 | 리뷰 답글 수정 성공
+404 | 리뷰가 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>
+
+<details>
+ <summary> 보호소 게시글 삭제 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/boards/{idx}`
+- **Method**: `DELETE`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 삭제할 게시글 번호
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "게시글 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 게시글 삭제 성공
+404 | 게시글이 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>
+
+<details>
+ <summary> 봉사 후기 답글 삭제 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/volunteerReviews/reply/{idx}`
+- **Method**: `DELETE`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 삭제할 답글의 리뷰 번호
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 답글 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 답글 삭제 성공
+404 | 삭제할 리뷰가 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>
+
+<details>
+ <summary> 입양 후기 답글 삭제 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/adoptionReviews/reply/{idx}`
+- **Method**: `DELETE`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 삭제할 리뷰 답글 번호
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 답글 삭제가 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 답글 삭제 성공
 404 | 리뷰가 존재하지 않음
 403 | 보호소 관리자가 아님
 400 | 기타 오류 발생

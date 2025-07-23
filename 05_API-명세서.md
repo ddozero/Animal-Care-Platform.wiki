@@ -7,7 +7,7 @@
 
 ## 1️⃣ 사용자 기능
 
-### 🦮 봉사
+**🦮 봉사**
 
 Name | Method | End Point
 -- | -- | --
@@ -248,7 +248,7 @@ time | int | ❌ | 봉사 시간 필터 (분 단위 또는 정수 시간 단위)
 
 </details>
 
-### 🧑‍🤝‍🧑 고객지원
+**🧑‍🤝‍🧑 고객지원**
 
 Name | Method | End Point
 -- | -- | --
@@ -358,7 +358,7 @@ idx | int | ✅ | 공지사항 식별자
 <br>
 
 
-## 2️⃣ [보호시설] 보호시설 관리 기능
+## 2️⃣ [보호시설] 보호시설 관리자 기능
 
 Name | Method | End Point
 -- | -- | --
@@ -693,3 +693,139 @@ content | String | ✅ | 게시글 내용
 
 </details>
 
+<details>
+ <summary> 보호소 게시글 파일 업로드 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/boards/upload/{idx}`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+- **요청 형식**: `multipart/form-data`
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 게시글 고유 번호
+
+**Request Part**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+files | MultipartFile[] | ✅ | 업로드할 파일 목록
+
+**예시 (Postman 등에서)**
+
+`Content-Type`: multipart/form-data
+`files`: 여러 이미지 또는 PDF 파일 선택
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 201,
+  "message": "파일 업로드가 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+201 | 파일 업로드 성공
+400 | 파일 업로드 실패 또는 서버 오류
+
+</details>
+
+<details>
+ <summary> 보호소 정보 파일 업로드 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/upload/{idx}`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 보호소 고유번호
+
+**Request**
+
+- `multipart/form-data` 형식
+- Key: `files`
+- Value: 업로드할 이미지 또는 파일 배열
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 201,
+  "message": "파일 업로드가 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+201 | 파일 업로드 성공
+400 | 파일 없음
+500 | 서버 내부 오류 (파일 저장 실패)
+
+</details>
+
+<details>
+ <summary> 봉사 리뷰 답글 등록 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/volunteerReviews/reply`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Body: ManageVolunteerReplyRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+reviewIdx | Integer | ✅ | 원본 리뷰 고유 번호
+volunteerIdx | Integer | ✅ | 해당 봉사 고유 번호
+content | String | ✅ | 답글 내용
+ref | int | ❌ | 글 그룹 번호
+lev | int | ❌ | 계층 (댓글 = 1)
+turn | int | ❌ | 정렬 순서
+
+```
+{
+  "reviewIdx": 101,
+  "volunteerIdx": 88,
+  "content": "좋은 말씀 감사합니다.",
+  "ref": 101,
+  "lev": 1,
+  "turn": 1
+}
+```
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰에 답글이 작성되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 답글 등록 성공
+400 | 등록 실패 또는 잘못된 요청
+
+</details>

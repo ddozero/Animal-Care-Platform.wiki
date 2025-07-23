@@ -5,7 +5,9 @@
 
 <br>
 
-### 1️⃣ [사용자] 봉사 기능
+## 1️⃣ 사용자 기능
+
+### 🦮 봉사
 
 Name | Method | End Point
 -- | -- | --
@@ -246,7 +248,7 @@ time | int | ❌ | 봉사 시간 필터 (분 단위 또는 정수 시간 단위)
 
 </details>
 
-### 2️⃣ [사용자] 고객지원 게시판 기능
+### 🧑‍🤝‍🧑 고객지원
 
 Name | Method | End Point
 -- | -- | --
@@ -353,9 +355,10 @@ idx | int | ✅ | 공지사항 식별자
 
 </details>
 
----
+<br>
 
-### 3️⃣ [보호시설] 보호시설 관리 기능
+
+## 2️⃣ [보호시설] 보호시설 관리 기능
 
 Name | Method | End Point
 -- | -- | --
@@ -644,3 +647,49 @@ cp | int | ❌ | 현재 페이지 (기본값: 0)
 404 | 작성된 리뷰 없음
 
 </details>
+
+<details>
+ <summary> 보호소 게시글 등록 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/boards`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Body: ShelterBoardRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+boardTypeIdx | int | ✅ | 게시판 유형 번호
+title | String | ✅ | 게시글 제목
+content | String | ✅ | 게시글 내용
+
+```
+{
+  "boardTypeIdx": 2,
+  "title": "봉사활동 안내",
+  "content": "7월 자원봉사 관련 내용을 안내드립니다."
+}
+```
+
+**Response: OkResponseDTO<Integer>**
+
+```
+{
+  "status": 201,
+  "message": "게시물 등록 완료",
+  "data": 7
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+201 | 게시글 등록 성공
+403 | 보호소 담당자가 아님 (접근 권한 없음)
+400 | 기타 오류 (예: 서버 오류, 등록 실패 등)
+
+</details>
+

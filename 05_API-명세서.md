@@ -939,15 +939,177 @@ idx | int | ✅ | 수정할 게시글 번호
 
 **Request Body: ShelterInfoUpdateRequestDTO**
 
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+shelterName | String | ✅ | 보호소 이름
+personName | String | ✅ | 보호소 담당자 이름
+tel | String | ✅ | 보호소 전화번호
+zipCode | Integer | ✅ | 우편번호
+address | String | ✅ | 보호소 기본 주소
+addressDetail | String | ❌ | 상세 주소
+email | String | ❌ | 이메일 주소
+description | String | ❌ | 보호소 설명
+businessNumber | String | ❌ | 사업자 등록번호
+businessFile | String | ❌ | 사업자 등록증 파일 경로
 
+```
+{
+  "shelterName": "서울 해바라기 보호소",
+  "personName": "김보호",
+  "tel": "02-1234-5678",
+  "zipCode": 06236,
+  "address": "서울특별시 강남구 테헤란로 123",
+  "addressDetail": "301호",
+  "email": "shelter@example.com",
+  "description": "서울 지역 공공 보호소입니다.",
+  "businessNumber": "123-45-67890",
+  "businessFile": "/upload/docs/business/1234567890.pdf"
+}
+```
+
+**Response: OkResponseDTO<ShelterInfoUpdateRequestDTO>**
+
+```
+{
+  "status": 200,
+  "message": "보호소 정보가 수정되었습니다.",
+  "data": {
+    "shelterName": "서울 해바라기 보호소",
+    "personName": "김보호",
+    "tel": "02-1234-5678",
+    "zipCode": 6236,
+    "address": "서울특별시 강남구 테헤란로 123",
+    "addressDetail": "301호",
+    "email": "shelter@example.com",
+    "description": "서울 지역 공공 보호소입니다.",
+    "businessNumber": "123-45-67890",
+    "businessFile": "/upload/docs/business/1234567890.pdf"
+  }
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 보호소 정보 수정 성공
+
+</details>
 
 <details>
- <summary> 보호소 기본정보 수정 </summary>
+ <summary> 봉사 후기 답글 수정 </summary>
 
 <br>
 
+- **URL**: `/api/management/shelter/volunteerReviews/reply/update/{idx}`
+- **Method**: `PUT`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 수정할 답글의 리뷰 번호
+
+**Request Body: ManageVolunteerReplyRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+reviewIdx | Integer | ✅ | 리뷰 원글 번호 (Path와 동일)
+volunteerIdx | Integer | ✅ | 해당 봉사 고유 번호
+content | String | ✅ | 답글 내용
+ref | int | ❌ | 글 그룹 번호
+lev | int | ❌ | 계층
+turn | int | ❌ | 정렬 순서
+userIdx | int | ❌ | 서버에서 세션 기준 설정됨
+
+```
+{
+  "reviewIdx": 101,
+  "volunteerIdx": 88,
+  "content": "수정된 답글 내용입니다.",
+  "ref": 101,
+  "lev": 1,
+  "turn": 1
+}
+```
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 답글 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 답글 수정 성공
+404 | 리뷰 원글이 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>
 
 <details>
- <summary> 보호소 기본정보 수정 </summary>
+ <summary> 입양 후기 답글 수정 </summary>
 
 <br>
+
+- **URL**: `/api/management/shelter/adoptionReviews/reply/update/{idx}`
+- **Method**: `PUT`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 수정할 입양 리뷰 답글 번호
+
+**Request Body: ManageAdoptionReplyRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+reviewIdx | Integer | ✅ | 리뷰 원글 번호 (Path와 동일)
+animalIdx | Integer | ✅ | 관련 유기동물 고유 번호
+content | String | ✅ | 수정할 답글 내용
+ref | int | ❌ | 글 그룹 번호
+lev | int | ❌ | 계층
+turn | int | ❌ | 정렬 순서
+userIdx | int | ❌ | 서버에서 세션 기준 설정됨
+
+```
+{
+  "reviewIdx": 45,
+  "animalIdx": 12,
+  "content": "답글을 수정했습니다.",
+  "ref": 45,
+  "lev": 1,
+  "turn": 1
+}
+```
+
+**Response: OkResponseDTO<Void>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 답글 수정이 완료되었습니다.",
+  "data": null
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 답글 수정 성공
+404 | 리뷰가 존재하지 않음
+403 | 보호소 관리자가 아님
+400 | 기타 오류 발생
+
+</details>

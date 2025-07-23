@@ -3,6 +3,7 @@
 - API 명세서에 **엔드포인트의 요청 및 응답 형식을 명확히 하여 포스트맨 툴로 백엔드 기능을 검증**할 수 있도록 하였습니다.
 - 진행 상황과 이슈 및 해결 과정들을 실시간으로 공유하여 **팀원들과 프로젝트 진행 상황을 파악**할 수 있도록 하여 **협업 효율을 높였습니다**.
 
+<br>
 
 ### 1️⃣ [사용자] 봉사 기능
 
@@ -12,8 +13,6 @@ Name | Method | End Point
 봉사 상세 조회 | GET | /api/volunteers/{idx}
 봉사 캘린더 조회 | GET | /api/volunteers/calendar
 봉사 목록 조회 | GET | /api/volunteers
-
-<br>
 
 <details>
  <summary> 봉사 신청 </summary>
@@ -245,5 +244,403 @@ time | int | ❌ | 봉사 시간 필터 (분 단위 또는 정수 시간 단위)
 400 | 잘못된 요청
 500 | 서버 오류
 
+</details>
+
+### 2️⃣ [사용자] 고객지원 게시판 기능
+
+Name | Method | End Point
+-- | -- | --
+공지사항 상세 조회 | GET | /api/support/{idx}
+공지사항 전체 조회 | GET | /api/support
+
+<details>
+ <summary> 공지사항 전체 조회 </summary>
+
+<br>
+
+- **URL**: `/api/support`
+- **Method**: `GET`
+
+**Query Parameters**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 페이지 번호 (기본값: 0)
+type | String | ❌ | 검색 기준 (title만 유효)
+keyword | String | ❌ | 검색 키워드 (type=title일 경우 제목 검색)
+
+**응답: OkPageResponseDTO<List<UserNoticeResponseDTO>>**
+
+```
+{
+  "status": 200,
+  "message": "게시물 상세정보 조회 성공",
+  "data": {
+    "idx": 1,
+    "userIdx": 3,
+    "boardTypeIdx": 2,
+    "title": "공지사항 제목",
+    "content": "공지사항 본문",
+    "createdAt": "2025-06-30",
+    "views": 12,
+    "ref": 1,
+    "lev": 0,
+    "turn": 0,
+    "filePaths": [
+      "/resources/upload/공지사항/test.pdf"
+    ]
+  }
+}
+
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+400 | 잘못된 요청 (파라미터 등)
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 공지사항 상세 조회 </summary>
+
+<br>
+
+- **URL**: `/api/support/{idx}`
+- **Method**: `GET`
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 공지사항 식별자
+
+**응답: OkResponseDTO<UserNoticeResponseDTO>**
+
+```
+{
+  "status": 200,
+  "message": "게시물 상세정보 조회 성공",
+  "data": {
+    "idx": 1,
+    "userIdx": 3,
+    "boardTypeIdx": 2,
+    "title": "공지사항 제목",
+    "content": "공지사항 본문",
+    "createdAt": "2025-06-30",
+    "views": 12,
+    "ref": 1,
+    "lev": 0,
+    "turn": 0,
+    "filePaths": [
+      "/resources/upload/공지사항/test.pdf"
+    ]
+  }
+}
+
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+404 | 게시물 없음
+500 | 서버 오류
+
+</details>
+
+---
+
+### 3️⃣ [보호시설] 보호시설 관리 기능
+
+Name | Method | End Point
+-- | -- | --
+보호소 게시글 목록 조회 | GET | /api/management/shelter/boards
+보호소 게시글 상세 조회 | GET | /api/management/shelter/boards/{idx}
+보호소 기본 정보 조회 | GET | /api/management/shelter
+보호소 봉사 리뷰 목록 조회 | GET | /api/management/shelter/reviews/volunteer
+보호소 입양 후기 목록 조회 | GET | /api/management/shelter/reviews/adoption
+보호소 게시글 등록 | POST | /api/management/shelter/boards
+보호소 게시글 파일 업로드 | POST | /api/management/shelter/boards/upload/{idx}
+보호소 정보 파일 업로드 | POST | /api/management/shelter/upload/{idx}
+봉사 리뷰 답글 등록 | POST | /api/management/shelter/volunteerReviews/reply
+입양 후기 답글 등록 | POST | /api/management/shelter/adoptionReviews/reply
+보호소 게시글 수정 | PUT | /api/management/shelter/boards/{idx}
+보호소 기본 정보 수정 | PUT | /api/management/shelter
+봉사 리뷰 답글 수정 | PUT | /api/management/shelter/volunteerReviews/reply/update/{idx}
+입양 리뷰 답글 수정 | PUT | /api/management/shelter/adoptionReviews/reply/update/{idx}
+보호소 게시글 삭제 | DELETE | /api/management/shelter/boards/{idx}
+봉사 리뷰 답글 삭제 | DELETE | /api/management/shelter/volunteerReviews/reply/{idx}
+입양 리뷰 답글 삭제 | DELETE | /api/management/shelter/adoptionReviews/reply/{idx}
 
 
+<details>
+ <summary> 보호소 게시글 목록 조회 </summary>
+
+- **URL**: `/api/management/shelter/boards`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Parameters**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 페이지 번호 (기본값: 0)
+
+**Response: OkPageResponseDTO<List<ShelterBoardResponseDTO>>**
+
+```
+{
+  "status": 200,
+  "message": "보호소 게시판 목록 조회 성공",
+  "data": [
+    {
+      "idx": 1,
+      "userIdx": 10,
+      "boardTypeIdx": 3,
+      "title": "7월 입소 동물 안내",
+      "content": "이번 달 입소된 동물은 총 15마리입니다.",
+      "createdAt": "2025-07-01",
+      "views": 24,
+      "ref": 1,
+      "lev": 0,
+      "turn": 0,
+      "filesPath": "/upload/boards/1/notice.pdf",
+      "imagePath": [
+        "/upload/boards/1/0.jpg",
+        "/upload/boards/1/1.jpg"
+      ]
+    }
+  ],
+ "pageInfo": {
+        "totalCnt": 2000,
+        "listSize": 15,
+        "pageSize": 5,
+        "cp": 1
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 조회 성공
+404 | 게시글 없음
+400 | 기타 오류 발생
+
+</details>
+
+<details>
+ <summary> 게시글 상세 조회 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/boards/{idx}`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 게시글 고유 번호
+
+**Response: OkResponseDTO<ShelterBoardResponseDTO>**
+
+```
+{
+  "status": 200,
+  "message": "게시물 상세정보 조회 성공",
+  "data": {
+    "idx": 1,
+    "userIdx": 10,
+    "boardTypeIdx": 3,
+    "title": "7월 입소 동물 안내",
+    "content": "이번 달 입소된 동물은 총 15마리입니다.",
+    "createdAt": "2025-07-01",
+    "views": 24,
+    "ref": 1,
+    "lev": 0,
+    "turn": 0,
+    "filesPath": "/upload/boards/1/notice.pdf",
+    "imagePath": [
+      "/upload/boards/1/0.jpg",
+      "/upload/boards/1/1.jpg"
+    ]
+  }
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 상세 조회 성공
+404 | 게시글 없음 또는 삭제됨
+400 | 기타 오류 발생
+
+</details>
+
+<details>
+ <summary> 보호소 기본 정보 조회 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Response: OkResponseDTO<AllManageShelterResponseDTO>**
+
+```
+{
+  "status": 200,
+  "message": "보호소 기본정보 조회 성공",
+  "data": {
+    "idx": 1,
+    "type": "공공",
+    "tel": "02-1234-5678",
+    "shelterName": "서울 해바라기 보호소",
+    "personName": "김보호",
+    "zipCode": 06236,
+    "address": "서울특별시 강남구 테헤란로 123",
+    "addressDetail": "301호",
+    "email": "shelter@example.com",
+    "description": "서울 지역 공공 보호소입니다.",
+    "businessNumber": "123-45-67890",
+    "businessFile": "/upload/docs/business/1234567890.pdf",
+    "imagePaths": [
+      "/upload/shelters/1/0.jpg",
+      "/upload/shelters/1/1.jpg"
+    ],
+    "filePaths": [
+      "/upload/shelters/1/guide.pdf"
+    ]
+  }
+}
+
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 보호소 기본정보 조회 성공
+404 | 보호소 정보 없음
+
+</details>
+
+<details>
+ <summary> 보호소 봉사 리뷰 목록 조회 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/reviews/volunteer`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Parameters**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 현재 페이지 (기본값: 0)
+
+**Response: OkPageResponseDTO<List<ManageVolunteerReviewResponseDTO>>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 조회 성공",
+  "data": [
+    {
+      "reviewIdx": 101,
+      "userIdx": 12,
+      "shelterIdx": 1,
+      "volunteerIdx": 88,
+      "nickName": "봉사천사",
+      "shelterName": "서울 해바라기 보호소",
+      "volunteerTitle": "강아지 산책 자원봉사",
+      "content": "따뜻한 분위기의 봉사였어요.",
+      "createdAt": "2025-07-01",
+      "ref": 101,
+      "lev": 0,
+      "turn": 0,
+      "imagePath": "/upload/reviews/101/0.jpg"
+    }
+  ],
+ "pageInfo": {
+        "totalCnt": 2000,
+        "listSize": 15,
+        "pageSize": 5,
+        "cp": 1
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 조회 성공
+404 | 작성된 리뷰 없음
+
+</details>
+
+<details>
+ <summary> 보호소 입양 후기 목록 조회 </summary>
+
+<br>
+
+- **URL**: `/api/management/shelter/reviews/adoption`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Parameters**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 현재 페이지 (기본값: 0)
+
+
+**Response: OkPageResponseDTO<List<ManageAdoptionReviewResponseDTO>>**
+
+```
+{
+  "status": 200,
+  "message": "리뷰 조회가 완료되었습니다.",
+  "data": [
+    {
+      "reviewIdx": 33,
+      "userIdx": 5,
+      "shelterIdx": 1,
+      "animalIdx": 90,
+      "nickName": "행복한가족",
+      "shelterName": "서울 해바라기 보호소",
+      "animalName": "초코",
+      "content": "입양 후 가족 모두가 행복해졌습니다.",
+      "createdAt": "2025-07-01",
+      "ref": 33,
+      "lev": 0,
+      "turn": 0,
+      "imagePath": "/upload/reviews/adoption/33/0.jpg"
+    }
+  ],
+ "pageInfo": {
+        "totalCnt": 2000,
+        "listSize": 15,
+        "pageSize": 5,
+        "cp": 1
+}
+```
+
+**상태 코드**
+
+코드 | 의미
+-- | --
+200 | 리뷰 조회 성공
+404 | 작성된 리뷰 없음
+
+</details>

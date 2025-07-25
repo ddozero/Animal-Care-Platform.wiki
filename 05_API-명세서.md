@@ -1237,4 +1237,341 @@ Name | Method | End Point
 지원사업 등록 | POST | /api/admin/donations
 지원사업 수정 | PUT | /api/admin/donations/{idx}
 지원사업 삭제 | DELETE | /api/admin/donations/{idx}
+지원사업 파일업로드 | POST | /api/admin/donations/upload/{idx}
 
+<details>
+ <summary> 지원사업 리스트 조회 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Query Parameter**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 현재 페이지 (기본값 0)
+name | string | ❌ | 지원사업명 (검색용)
+status | string | ❌ | 지원사업 상태 (검색용)
+
+**응답: OkPageResponseDTO**
+
+```
+{
+  "status": 200,
+  "message": "지원사업 목록 조회 성공",
+  "data": [
+    {
+      "idx": 1,
+      "name": "희망 나눔 캠페인",
+      "status": "진행중",
+      "startDate": "2025-07-01",
+      "endDate": "2025-07-31",
+      "createdAt": "2025-06-30",
+      "views": 120
+    },
+    {
+      "idx": 2,
+      "name": "청소년 장학 지원",
+      "status": "종료",
+      "startDate": "2025-06-01",
+      "endDate": "2025-06-30",
+      "createdAt": "2025-05-25",
+      "views": 98
+    }
+  ],
+  "page": {
+    "currentPage": 1,
+    "totalPage": 5,
+    "totalCount": 42
+  }
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 지원사업 목록 조회 성공
+400 | 잘못된 접근
+401 | 로그인 필요 (미인증 사용자)
+403 | 관리자 전용 접근 제한
+404 | 데이터가 존재하지 않음
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 지원사업 상세정보 조회 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations/{idx}`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 지원사업 번호
+
+**응답: OkResponseDTO**
+
+```
+{
+  "status": 200,
+  "message": "지원사업 상세 정보 조회 성공",
+  "data": {
+    "idx": 1,
+    "name": "희망 나눔 캠페인",
+    "status": "진행중",
+    "content": "저소득 가정을 위한 지원사업",
+    "startDate": "2025-07-01",
+    "endDate": "2025-07-31",
+    "createdAt": "2025-06-30",
+    "views": 120,
+    "filePaths": [
+      "/resources/upload/donations/희망나눔_캠페인.pdf"
+    ]
+  }
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 지원사업 상세 정보 조회 성공
+400 | 잘못된 접근
+401 | 로그인 필요 (미인증 사용자)
+403 | 관리자 전용 접근 제한
+404 | 데이터가 존재하지 않음
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 후원자 리스트 조회 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations/{idx}/user`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 지원사업 번호
+
+**Query Parameter**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+cp | int | ❌ | 현재 페이지 (기본값 0)
+
+**응답: OkPageResponseDTO**
+
+```
+{
+  "status": 200,
+  "message": "조회 성공",
+  "data": [
+    {
+      "userIdx": 101,
+      "userName": "홍길동",
+      "donationAmount": 50000,
+      "donationDate": "2025-07-10"
+    },
+    {
+      "userIdx": 102,
+      "userName": "김철수",
+      "donationAmount": 30000,
+      "donationDate": "2025-07-11"
+    }
+  ],
+  "page": {
+    "currentPage": 1,
+    "totalPage": 3,
+    "totalCount": 25
+  }
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 후원자 목록 조회 성공
+400 | 잘못된 접근
+401 | 로그인 필요 (미인증 사용자)
+403 | 관리자 전용 접근 제한
+404 | 후원자가 존재하지 않음
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 지원사업 등록 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations`
+- **Method**: `GET`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Request Body: AdminAddDonationRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+name | string | ✅ | 지원사업명
+content | string | ✅ | 지원사업 내용
+startDate | string | ✅ | 시작일 (YYYY-MM-DD)
+endDate | string | ✅ | 종료일 (YYYY-MM-DD)
+status | string | ✅ | 상태 (예: 진행중, 종료)
+filePaths | string[] | ❌ | 첨부파일 경로 리스트
+
+**응답: OkResponseDTO**
+
+```
+{
+  "status": 201,
+  "message": "지원사업 등록 완료",
+  "data": 5 //등록된 지원사업의 고유 idx
+}
+```
+
+</details>
+
+<details>
+ <summary> 지원사업 수정 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations/{idx}`
+- **Method**: `PUT`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 수정할 지원사업 번호
+
+**Request Body: AdminUpdateRequestDTO**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+name | string | ✅ | 지원사업명
+content | string | ✅ | 지원사업 내용
+startDate | string | ✅ | 시작일 (YYYY-MM-DD)
+endDate | string | ✅ | 종료일 (YYYY-MM-DD)
+status | string | ✅ | 상태 (예: 진행중, 종료)
+filePaths | string[] | ❌ | 첨부파일 경로 리스트
+
+**응답: OkResponseDTO**
+
+```
+{
+  "status": 200,
+  "message": "지원사업 수정 성공",
+  "data": null
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 지원사업 수정 성공
+400 | 지원사업 수정 실패 (잘못된 요청)
+401 | 로그인 필요 (미인증 사용자)
+403 | 관리자 전용 접근 제한
+404 | 지원사업을 찾을 수 없음
+500 | 서버 오류
+
+</details>
+
+<details>
+ <summary> 지원사업 삭제 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations/{idx}`
+- **Method**: `DELETE`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 삭제할 지원사업 번호
+
+**응답: OkResponseDTO**
+
+```
+{
+  "status": 200,
+  "message": "지원사업 삭제 성공",
+  "data": null
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+200 | 지원사업 삭제 성공
+400 | 지원사업 삭제 실패 (잘못된 요청)
+401 | 로그인 필요 (미인증 사용자)
+403 | 관리자 전용 접근 제한
+404 | 지원사업을 찾을 수 없음
+
+</details>
+
+<details>
+ <summary> 지원사업 파일 업로드 </summary>
+
+<br>
+
+- **URL**: `/api/admin/donations/upload/{idx}`
+- **Method**: `POST`
+- **인증 필요**: ✅ 로그인 필요 (세션 기반)
+
+**Path Variable**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+idx | int | ✅ | 지원사업 번호
+
+**Request Form Data**
+
+이름 | 타입 | 필수 | 설명
+-- | -- | -- | --
+files | MultipartFile[] | ✅ | 업로드할 파일들
+
+**응답: OkResponseDTO**
+
+```
+{
+  "status": 201,
+  "message": "첨부파일 업로드 성공",
+  "data": null
+}
+```
+
+**상태코드**
+
+코드 | 의미
+-- | --
+201 | 첨부파일 업로드 성공
+400 | 첨부파일 업로드 실패 (잘못된 요청)
+404 | 지원사업을 찾을 수 없음
+500 | 서버 오류
+
+</details>

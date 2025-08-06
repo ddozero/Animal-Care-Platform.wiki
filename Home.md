@@ -1,7 +1,7 @@
 <img width="998" height="341" alt="image" src="https://github.com/user-attachments/assets/5ecae5f9-e23f-41ac-afb0-c55948f461f7" />
 
 
-[![시연 영상](https://img.youtube.com/vi/5hFh_fhcCUE/0.jpg)](https://youtu.be/5hFh_fhcCUE)
+![메인페이지 (2)](https://github.com/user-attachments/assets/b3415aad-6e08-4da3-bc16-d72fb8f74fda)
 
 
 

@@ -1,5 +1,10 @@
 <img width="998" height="341" alt="image" src="https://github.com/user-attachments/assets/5ecae5f9-e23f-41ac-afb0-c55948f461f7" />
 
+
+[![시연 영상](https://img.youtube.com/vi/5hFh_fhcCUE/0.jpg)](https://youtu.be/5hFh_fhcCUE)
+
+
+
 ## 🐾 '당신에게 가는 길' 기획 의도
 
 - 2022년 기준 전국에서 약 13만 마리의 유기동물이 발생하여 보호시설은 수용 한계와 비용 증가로 어려움을 겪음

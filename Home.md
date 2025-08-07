@@ -1,6 +1,6 @@
 <img width="998" height="341" alt="image" src="https://github.com/user-attachments/assets/5ecae5f9-e23f-41ac-afb0-c55948f461f7" />
 
-![메인페이지](https://github.com/user-attachments/assets/56adfe4c-76d8-4dea-bae4-7b95e7d75c01)
+![0 메인](https://github.com/user-attachments/assets/353ab769-0e2c-402d-8c4e-ccfae958a404)
 
 ## 🐾 '당신에게 가는 길' 기획 의도
 
